@@ -1,7 +1,7 @@
 <!--
   Barret Nobel — GitHub profile README
   Rendered at https://github.com/frankTurtle
-  Every factual claim here traces to Barret's résumé (Nov 2026).
+  Career claims trace to Barret's résumé (Nov 2026); project claims trace to each repo's README.
 -->
 
 <div align="center">
@@ -35,6 +35,8 @@ the delivery loop, not the demo.
 
 That work is open source now: **[Rollcage](https://github.com/frankTurtle/rollcage)**, my AI DevSecOps
 library of guardrails you can adopt, each with tests, CI, and a demo.
+
+**[Keystone](https://github.com/frankTurtle/keystone)** scaffolds production-minded MCP servers with one command.
 
 ---
 
@@ -172,6 +174,19 @@ library of guardrails you can adopt, each with tests, CI, and a demo.
         <li><b>Secrets guard:</b> gitleaks pre-commit, a CI scan, and an AWS SAM app that deactivates (never deletes) a leaked AWS key.</li>
       </ul>
       <p><sub><code>TypeScript</code> · <code>Claude Code</code> · <code>GitHub Actions</code> · <code>AWS SAM</code> · <code>gitleaks</code> · <code>Vitest</code></sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3><a href="https://github.com/frankTurtle/keystone">keystone</a>: scaffold a production-minded MCP server</h3>
+      <p>One command, <code>npm create keystone@latest</code>, generates an MCP server with example tools, a resource and a prompt, tests that talk to it through a real MCP client, strict TypeScript, ESLint and Prettier, and connect snippets for Claude Code and Claude Desktop. On npm as <a href="https://www.npmjs.com/package/create-keystone">create-keystone</a>.</p>
+      <ul>
+        <li><b>Three templates:</b> stdio for local clients, stateless streamable HTTP, and AWS Lambda behind a Function URL with Terraform.</li>
+        <li><b>Bring-your-own auth:</b> none, API key, any OIDC/JWT issuer (Cognito, Auth0, Okta, Entra), or a one-method interface for your own.</li>
+        <li><b>API-aware setup:</b> point <code>init</code> at an OpenAPI or GraphQL API and it ranks the operations worth exposing and generates the tools.</li>
+        <li><b>Guardrails built in:</b> opt in to <a href="https://github.com/frankTurtle/rollcage">Rollcage</a> in new projects with <code>--guardrails</code>.</li>
+      </ul>
+      <p><sub><code>TypeScript</code> · <code>MCP</code> · <code>Terraform</code> · <code>AWS Lambda</code> · <code>OIDC</code> · <code>npm</code></sub></p>
     </td>
   </tr>
   <tr>
