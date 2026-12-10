@@ -36,7 +36,8 @@ the delivery loop, not the demo.
 That work is open source now: **[Rollcage](https://github.com/frankTurtle/rollcage)**, my AI DevSecOps
 library of guardrails you can adopt, each with tests, CI, and a demo.
 
-**[Keystone](https://github.com/frankTurtle/keystone)** scaffolds production-minded MCP servers with one command.
+**[Keystone](https://github.com/frankTurtle/keystone)** scaffolds production-minded MCP servers with one command, and
+**[tailwag](https://github.com/frankTurtle/tailwag)** lets an OAuth authorization server accept Workload Authorization Grants from AI agent platforms.
 
 ---
 
@@ -185,8 +186,21 @@ library of guardrails you can adopt, each with tests, CI, and a demo.
         <li><b>Bring-your-own auth:</b> none, API key, any OIDC/JWT issuer (Cognito, Auth0, Okta, Entra), or a one-method interface for your own.</li>
         <li><b>API-aware setup:</b> point <code>init</code> at an OpenAPI or GraphQL API and it ranks the operations worth exposing and generates the tools.</li>
         <li><b>Guardrails built in:</b> opt in to <a href="https://github.com/frankTurtle/rollcage">Rollcage</a> in new projects with <code>--guardrails</code>.</li>
+        <li><b>Workload identity:</b> add <code>--wag</code> and the HTTP server accepts <a href="https://github.com/frankTurtle/tailwag">Workload Authorization Grants</a> from issuers you trust, for agents that have no user login.</li>
       </ul>
       <p><sub><code>TypeScript</code> · <code>MCP</code> · <code>Terraform</code> · <code>AWS Lambda</code> · <code>OIDC</code> · <code>npm</code></sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3><a href="https://github.com/frankTurtle/tailwag">tailwag</a>: accept Workload Authorization Grants in your authorization server</h3>
+      <p>A TypeScript library for the authorization-server side of WAG, an individual-draft profile of the RFC 7523 JWT bearer grant. An agent platform signs a short-lived JWT naming one agent; <code>tailwag</code> verifies it and issues an access token restricted to one MCP server. MIT licensed, on npm as <a href="https://www.npmjs.com/package/tailwag">tailwag</a>. Beta: the draft is not a standard and the API will change before 1.0.</p>
+      <ul>
+        <li><b>Attack-aware verification:</b> rejects <code>alg: none</code>, HS256 key confusion, <code>jwk</code> and <code>jku</code> header injection, expired or over-long grants, and replays.</li>
+        <li><b>One dependency:</b> <code>jose</code> is the only runtime dependency. Hono and Express adapters are included, and a Web <code>Request</code> handler covers Workers, Bun, and Deno.</li>
+        <li><b>Test it:</b> a local test issuer, a CLI that mints deliberately broken grants, and a conformance checker that runs as a GitHub Action against any authorization server.</li>
+      </ul>
+      <p><sub><code>TypeScript</code> · <code>OAuth 2.0</code> · <code>MCP</code> · <code>JWT</code> · <code>GitHub Actions</code> · <code>npm</code></sub></p>
     </td>
   </tr>
   <tr>
